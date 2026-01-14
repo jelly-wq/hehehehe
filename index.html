@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>20x20 迷宮大探險 - 2026 旗艦版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-header">
+        <div class="stat">🕒 回合: <span id="turns">1</span></div>
+        <div class="stat">⭐ 分數: <span id="score">0</span></div>
+        <div class="stat">🔑 密鑰: <span id="key-status">X</span></div>
+        <div class="stat">🏆 最高分: <span id="high-score">0</span></div>
+    </div>
+
+    <div id="game-container">
+        <div id="left-sidebar">
+            <div class="info-box">
+                <h4>📋 當前任務</h4>
+                <ul id="quest-list">
+                    <li>正在初始化迷宮...</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h4>📜 探索指南</h4>
+                <div id="rule-tips">
+                    <p class="rule-title">【規則】</p>
+                    <ul>
+                        <li>迷宮有怪物 👹，請善用武器。</li>
+                        <li>水域是安全的，怪物進不去。</li>
+                    </ul>
+                    <p class="rule-title">【提示】</p>
+                    <p id="dynamic-hint">載入中...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="maze-grid"></div>
+
+        <div id="sidebar">
+            <div id="logs"></div>
+            <div id="inventory-box">
+                <h4>🎒 背包內容</h4>
+                <p id="inventory-list">空無一物</p>
+            </div>
+            <div class="hint">
+                <p>■ 方向鍵移動 / ESC 待命</p>
+                <p>■ 空白鍵：特殊行動 / 破牆</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
