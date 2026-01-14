@@ -94,7 +94,7 @@ function init() {
     for (let i = 0; i < 4; i++) spawnMonster();
 
     updateCraftingUI();
-    addLog(`🚩 探險開始！目標：離開這裡。`);
+    addLog(`你是魔丸，被抓到了這裡，逃離這裡!!!否則就會......`);
     render();
 }
 
@@ -151,7 +151,7 @@ function handleSpaceAction() {
             state.inventory['🦴肢']++;
             state.inventory['🥩軀']++;
             state.rescueAvailable = false;
-            addLog(`🩸 <span style="color:#ff4757;">你揮動長劍對奈葉香進行了拆解...</span>`);
+            addLog(`🩸 <span style="color:#ff4757;">你揮動長劍對奈葉香進行了超級拆解...</span>`);
             render();
             return;
         } else {
@@ -222,7 +222,7 @@ function spawnKeyNearDoor() {
             if (!cell.item && !cell.isWater && (rx !== state.exitPos.x || ry !== state.exitPos.y)) {
                 cell.item = '🔑';
                 state.keySpawned = true;
-                addLog(`✨ 門鎖感應到了... 密鑰 🔑 已隨機出現在門附近的 8x8 區域內！`);
+                addLog(`✨ 門鎖感應到了... 密鑰 🔑！`);
                 break;
             }
         }
@@ -272,7 +272,7 @@ function postMoveUpdate() {
     if (state.meruruActive && state.player.x === state.meruruPos.x && state.player.y === state.meruruPos.y) {
         if (!state.meruruQuestStarted) {
             state.meruruQuestStarted = true;
-            addLog(`⚪ 梅露露：「正しくないです！你可以幫我找到大魔女嗎 ?」`);
+            addLog(`⚪ 梅露露：「正しくないです！你可以幫我找到大魔丸嗎 ? 如果你把他$#&$^的話，把^&&^$*%給我」`);
         } else if (state.inventory['🦴肢'] > 0 && state.inventory['🥩軀'] > 0 && !state.meruruHunting) {
             state.score += 30;
             state.inventory['🦴肢'] = 0; state.inventory['🥩軀'] = 0;
@@ -305,7 +305,8 @@ function postMoveUpdate() {
 
     if (state.player.x === state.exitPos.x && state.player.y === state.exitPos.y && state.hasKey) {
         if (state.score > state.highScore) localStorage.setItem('mazeHighScore', state.score);
-        alert(`🎉 成功逃脫！最終得分：${state.score}`);
+        // 加入回合數顯示
+        alert(`🎉 成功逃脫！\n⭐ 最終得分：${state.score}\n🕒 總耗費回合：${state.turns}`);
         location.reload();
     }
     if (state.turns % 30 === 0) spawnMonster();
@@ -463,7 +464,7 @@ function updateQuests() {
     }
 
     if (state.meruruActive && state.meruruQuestStarted && !state.meruruHunting) {
-        quests.push("幫梅露露尋找大魔女 ⚪");
+        quests.push("幫梅露露尋找大魔丸 並把^&&^$*%交給他 ⚪");
     }
 
     if (state.meruruHunting) {
@@ -544,7 +545,8 @@ function render() {
 }
 
 function gameOver(msg) {
-    alert(msg + "\n遊戲結束。");
+    // 加入回合數顯示
+    alert(`${msg}\n❌ 遊戲結束。\n🕒 總耗費回合：${state.turns}\n⭐ 最終得分：${state.score}`);
     location.reload();
 }
 
